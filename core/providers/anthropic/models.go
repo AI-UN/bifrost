@@ -134,8 +134,12 @@ func listModelDisplayName(model *schemas.Model, modelID string) (string, int) {
 	if name := strings.TrimSpace(model.AdditionalAttributes["display_name"]); name != "" {
 		return name, 3
 	}
+	// An upstream-advertised label (OpenRouter's wire name) outranks the plain provider name.
 	var reported string
-	if model.Name != nil {
+	if model.DisplayName != nil {
+		reported = strings.TrimSpace(*model.DisplayName)
+	}
+	if reported == "" && model.Name != nil {
 		reported = strings.TrimSpace(*model.Name)
 	}
 	// Names generated from the id ("Claude Fable 5 1") lose to the catalog name ("Claude Fable 5.1").
