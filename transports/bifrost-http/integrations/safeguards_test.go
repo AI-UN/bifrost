@@ -582,7 +582,7 @@ func TestSafeguardDecisionRoutes(t *testing.T) {
 			}))
 			defer upstream.Close()
 			logger := bifrost.NewNoOpLogger()
-			plugin, err := compat.Init(compat.Config{}, logger, nil)
+			plugin, err := compat.Init(compat.Config{}, logger, nil, nil)
 			require.NoError(t, err)
 			client, err := bifrost.Init(context.Background(), schemas.BifrostConfig{Account: reviewAccount{directKeyTestAccount{upstream.URL, upstream.URL}}, Logger: logger, LLMPlugins: []schemas.LLMPlugin{plugin}})
 			require.NoError(t, err)
