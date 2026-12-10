@@ -1,6 +1,6 @@
 /**
  * Guardrail incidents: requests the guardrails blocked or flagged. Reads the
- * log store's guardrail_outcomes filter and links each row to its log detail.
+ * log store's guardrail_actions filter and links each row to its log detail.
  */
 
 import { LoadErrorView } from "@/components/loadErrorView";
@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useGetLogsQuery } from "@/lib/store/apis/logsApi";
 import { getLocale } from "@/lib/i18n";
-import type { GuardrailOutcome, LogEntry } from "@/lib/types/logs";
+import type { GuardrailMatchAction, LogEntry } from "@/lib/types/logs";
 import { showLoadError } from "@/lib/utils/loadError";
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, ShieldAlert } from "lucide-react";
@@ -18,7 +18,13 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 const PAGE_SIZE = 25;
-const OUTCOMES: GuardrailOutcome[] = ["blocked", "detected"];
+type Outcome = "blocked" | "detected";
+const OUTCOMES: Outcome[] = ["blocked", "detected"];
+// "Detected" covers every match short of a block, enforced (redacted) or not.
+const OUTCOME_ACTIONS: Record<Outcome, GuardrailMatchAction[]> = {
+	blocked: ["blocked"],
+	detected: ["redacted", "detected", "monitored"],
+};
 
 const isBlocked = (log: LogEntry): boolean => (log.guardrail_debug?.interventions?.length ?? 0) > 0;
 
@@ -31,11 +37,11 @@ export function GuardrailIncidentsView() {
 	const { t } = useTranslation("governance");
 	const { t: tc } = useTranslation("common");
 	const [offset, setOffset] = useState(0);
-	const [outcomes, setOutcomes] = useState<GuardrailOutcome[]>(OUTCOMES);
+	const [outcomes, setOutcomes] = useState<Outcome[]>(OUTCOMES);
 
 	const { data, isLoading, error, refetch } = useGetLogsQuery(
 		{
-			filters: { guardrail_outcomes: outcomes, period: "24h" },
+			filters: { guardrail_actions: outcomes.flatMap((outcome) => OUTCOME_ACTIONS[outcome]), period: "24h" },
 			pagination: { limit: PAGE_SIZE, offset, sort_by: "timestamp", order: "desc" },
 		},
 		// An empty outcome list would drop the filter and list every request.
@@ -45,7 +51,7 @@ export function GuardrailIncidentsView() {
 	const logs = data?.logs ?? [];
 	const total = data?.stats?.total_requests ?? 0;
 
-	const toggleOutcome = (outcome: GuardrailOutcome) => {
+	const toggleOutcome = (outcome: Outcome) => {
 		setOffset(0);
 		setOutcomes((prev) => (prev.includes(outcome) ? prev.filter((entry) => entry !== outcome) : [...prev, outcome]));
 	};
