@@ -167,10 +167,10 @@ github.com/mattn/go-runewidth v0.0.10/go.mod h1:RAqKPSqVFrSLVXbA8x7dzmKdmGzieGRC
 github.com/mattn/go-runewidth v0.0.13/go.mod h1:Jdepj2loyihRzMpdS35Xk/zdY8IAYHsh153qUoGf23w=
 github.com/mattn/go-runewidth v0.0.14 h1:+xnbZSEeDbOIg5/mE6JF0w6n9duR1l3/WmbinWVwUuU=
 github.com/mattn/go-runewidth v0.0.14/go.mod h1:Jdepj2loyihRzMpdS35Xk/zdY8IAYHsh153qUoGf23w=
-github.com/maximhq/bifrost/core v1.17.0 h1:HAYGEQfDLTGfzQfJp+n1JqNXR9A6XK/I9h6OWXdtr/0=
-github.com/maximhq/bifrost/core v1.17.0/go.mod h1:lRrG1c+DJooctHcEAtlyZxjjL8KP8J39DpOwhdlgl3U=
-github.com/maximhq/mcp-go v0.0.0-20261102181017-b7da3bc145a1 h1:vn9eGk7ghkI0Z+YQir35oMFVfqNXZ1KLRuHtDAC30zk=
-github.com/maximhq/mcp-go v0.0.0-20261102181017-b7da3bc145a1/go.mod h1:6L8eBboqlAMnYrvl8rpbUeV2qE/SJh52aVGrXIomVb0=
+github.com/maximhq/bifrost/core v1.19.0 h1:Q1TnYoWU1NHSjHtyVXzhsObN11rKyrd3fnecptI/Xzg=
+github.com/maximhq/bifrost/core v1.19.0/go.mod h1:IkN4Fm8IQn59RxZnnEPUwXONSECKxK/HWT3NbKIUXNs=
+github.com/maximhq/mcp-go v0.0.0-20261201222051-03f9d89f8289 h1:AB3XpkJpksJYqT5Ebc+WfFFM3xhMBPvM4wPnybjKsPc=
+github.com/maximhq/mcp-go v0.0.0-20261201222051-03f9d89f8289/go.mod h1:6L8eBboqlAMnYrvl8rpbUeV2qE/SJh52aVGrXIomVb0=
 github.com/mholt/archives v0.1.2 h1:UBSe5NfYKHI1sy+S5dJsEsG9jsKKk8NJA4HCC+xTI4A=
 github.com/mholt/archives v0.1.2/go.mod h1:D7QzTHgw3ctfS6wgOO9dN+MFgdZpbksGCxprUOwZWDs=
 github.com/minio/minlz v1.0.0 h1:Kj7aJZ1//LlTP1DM8Jm7lNKvvJS2m74gyyXXn3+uJWQ=
