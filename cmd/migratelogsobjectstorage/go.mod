@@ -8,14 +8,14 @@ replace (
 )
 
 require (
-	github.com/maximhq/bifrost/core v1.17.0
-	github.com/maximhq/bifrost/framework v1.14.0
+	github.com/maximhq/bifrost/core v1.19.0
+	github.com/maximhq/bifrost/framework v1.16.0
 	gorm.io/gorm v1.31.1
 )
 
 // Core's source needs the bifrost mcp-go fork; a replace inside a replaced
 // module is ignored, so this standalone module must repeat it.
-replace github.com/mark3labs/mcp-go => github.com/maximhq/mcp-go v0.0.0-20261102181017-b7da3bc145a1
+replace github.com/mark3labs/mcp-go => github.com/maximhq/mcp-go v0.0.0-20261201222051-03f9d89f8289
 
 require (
 	cel.dev/expr v0.25.2 // indirect
