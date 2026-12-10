@@ -1926,7 +1926,8 @@
                         "byteplus",
                         "baseten",
                         "siliconflow",
-                        "siliconflow-cn"
+                        "siliconflow-cn",
+                        "deepinfra"
                       ]
                     },
                     "embedding_model": {
