@@ -401,6 +401,7 @@ func TestGuardrailRuleRejectsUnsupportedFields(t *testing.T) {
 		`{"name": "r", "celExpression": "true", "evaluationMode": "per_turn"}`,
 		`{"name": "r", "celExpression": "true", "profileExecutionMode": "chained"}`,
 		`{"name": "r", "celExpression": "true", "streamReplayEventIntervalMs": 5}`,
+		`{"name": "r", "celExpression": "true", "excludeSystemPrompt": true}`,
 		`{"name": "r", "celExpression": "true", "target": "mcp"}`,
 		`{"name": "r", "celExpression": "true", "applyTo": "output"}`,
 	} {
@@ -414,6 +415,7 @@ func TestGuardrailRuleRejectsUnsupportedFields(t *testing.T) {
 	body := `{"name": "r", "celExpression": "true", "target": "llm", "applyTo": "input",
 		"outputMode": "enforce", "inputTiming": "pre_call", "evaluationMode": "bundled",
 		"profileExecutionMode": "independent", "streamReplayEventIntervalMs": 0,
+		"excludeSystemPrompt": false, "failClosed": true,
 		"selectedGuardrailProfiles": ["` + ref + `"]}`
 	ctx := newGuardrailRequestCtx(body, nil)
 	handler.createGuardrailRule(ctx)

@@ -3994,6 +3994,7 @@ type GuardrailRuleSettings struct {
 	EvaluationMode              *string `json:"evaluation_mode,omitempty"`
 	ProfileExecutionMode        *string `json:"profile_execution_mode,omitempty"`
 	StreamReplayEventIntervalMs *int    `json:"stream_replay_event_interval_ms,omitempty"`
+	ExcludeSystemPrompt         *bool   `json:"exclude_system_prompt,omitempty"`
 }
 
 // Validate rejects a setting this build does not implement.
@@ -4014,6 +4015,11 @@ func (s GuardrailRuleSettings) Validate() error {
 	}
 	if s.StreamReplayEventIntervalMs != nil && *s.StreamReplayEventIntervalMs != 0 {
 		return fmt.Errorf("stream_replay_event_interval_ms %d is %w", *s.StreamReplayEventIntervalMs, guardrails.ErrUnsupported)
+	}
+	// v1 scans system messages with the rest of the input, so excluding them would still send
+	// them to the rule's providers.
+	if s.ExcludeSystemPrompt != nil && *s.ExcludeSystemPrompt {
+		return fmt.Errorf("exclude_system_prompt true is %w", guardrails.ErrUnsupported)
 	}
 	return nil
 }

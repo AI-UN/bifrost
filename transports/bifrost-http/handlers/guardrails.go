@@ -514,6 +514,7 @@ type guardrailRuleRequest struct {
 	EvaluationMode              *string  `json:"evaluationMode"`
 	ProfileExecutionMode        *string  `json:"profileExecutionMode"`
 	StreamReplayEventIntervalMs *int     `json:"streamReplayEventIntervalMs"`
+	ExcludeSystemPrompt         *bool    `json:"excludeSystemPrompt"`
 }
 
 // guardrailRuleView is a rule in the API shape: camelCase fields and the profiles it runs as
@@ -866,6 +867,7 @@ func validateGuardrailRuleUnsupported(req guardrailRuleRequest) error {
 		EvaluationMode:              req.EvaluationMode,
 		ProfileExecutionMode:        req.ProfileExecutionMode,
 		StreamReplayEventIntervalMs: req.StreamReplayEventIntervalMs,
+		ExcludeSystemPrompt:         req.ExcludeSystemPrompt,
 	}.Validate()
 }
 

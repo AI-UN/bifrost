@@ -5,7 +5,7 @@ icon: "shield-halved"
 ---
 
 <Warning>
-This fork's OSS build includes the Guardrails v1 subset: Secrets Detection backed by Gitleaks, Custom Regex, and the Microsoft Presidio Analyzer, with `detect_only`, `block`, and `redact` actions, `redaction_mode` `runtime` only, strategies `replace`, `mask`, and `hash`, `target` `llm` only, and `apply_to` `input` only. Rule fields outside that subset (`output_mode`, `input_timing`, `evaluation_mode`, `profile_execution_mode: chained`, `stream_replay_event_interval_ms`, any other `apply_to` or `target`, any other `redaction_mode`) are rejected with HTTP `400` when set to a non-default value. The other providers documented on this page require the enterprise image.
+This fork's OSS build includes the Guardrails v1 subset: Secrets Detection backed by Gitleaks, Custom Regex, and the Microsoft Presidio Analyzer, with `detect_only`, `block`, and `redact` actions, `redaction_mode` `runtime` only, strategies `replace`, `mask`, and `hash`, `target` `llm` only, and `apply_to` `input` only. Rule fields outside that subset (`output_mode`, `input_timing`, `evaluation_mode`, `profile_execution_mode: chained`, `stream_replay_event_interval_ms`, `exclude_system_prompt: true`, any other `apply_to` or `target`, any other `redaction_mode`) are rejected with HTTP `400` when set to a non-default value. A provider failure already blocks on an enforcing profile unless that profile sets `fail_open`, so `fail_closed` is accepted but changes nothing. The other providers documented on this page require the enterprise image.
 </Warning>
 
 <Note>
