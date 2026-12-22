@@ -378963,7 +378963,7 @@
       ]
     },
     {
-      "name": "441. OSS guardrails refuse or redact a secret on every inference route (guardrails-oss)",
+      "name": "476. OSS guardrails refuse or redact a secret on every inference route (guardrails-oss)",
       "description": "The OSS guardrails plugin inspects request input before egress. A profile is a detector (secrets, custom regex, Presidio) and a rule selects which requests run it, chosen by a CEL expression over the request. This folder pins the two enforcing actions of a custom whole-request regex profile on the three inference routes that carry a caller's text: /v1/chat/completions (Chat), /v1/responses (Responses) and /anthropic/v1/messages (Chat after the drop-in conversion). block answers HTTP 400 with a local guardrail_intervention error and never echoes the matched text; redact forwards the request with the value replaced by [TEST_SECRET], which the row proves by asking the model to repeat its input verbatim. Every inference row creates its own regex profile and rule in a prerequest, scoped by CEL to a header value unique to that row, and deletes both in its test script, so a shared gateway runs nothing extra and an aborted run leaves only rules no other request can match. The management row pins that this build rejects the rule settings it does not implement (outputMode monitor) instead of running the rule with different behaviour than it declares. The Anthropic drop-in reports the block in its own error envelope (invalid_request_error), since a guardrail_intervention type has no Anthropic vocabulary.",
       "item": [
         {
