@@ -133,8 +133,14 @@ jobs:
             runner: windows-2025
             goos: windows
             goarch: amd64
-          # No darwin builds: the fork ships no macOS binaries. Hosted macOS runners queue
-          # for long enough to cancel the job and block the release on every other platform.
+          - platform: darwin/amd64
+            runner: macos-15-intel
+            goos: darwin
+            goarch: amd64
+          - platform: darwin/arm64
+            runner: macos-15
+            goos: darwin
+            goarch: arm64
     name: Build ${{ matrix.platform }}
     runs-on: ${{ matrix.runner }}
     permissions:
